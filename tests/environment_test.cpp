@@ -209,7 +209,11 @@ void test_environment_lists()
     for (const char* name : base_finalization_environment_names)
         require(count(finalization, name) == 1, "finalization base entry is missing or duplicated");
 
+    require(contains(finalization, "QT_IM_MODULE"), "Qt input method was not finalized");
+    require(contains(finalization, "XMODIFIERS"), "XWayland input method was not finalized");
     const auto activation = activation_environment_names();
+    require(contains(activation, "QT_IM_MODULE"), "Qt input method was not published to session services");
+    require(contains(activation, "XMODIFIERS"), "XWayland input method was not published to session services");
     for (const char* name : base_activation_environment_names)
         require(count(activation, name) == 1, "activation base entry is missing or duplicated");
 }
